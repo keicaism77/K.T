@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mitsumori-satei"
+version = "0.1.0"
+description = "建築設計業務の見積査定エージェント（計算・単価・網羅性チェック + AI講評）"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+ai = ["anthropic>=0.40"]
+all = ["openpyxl>=3.1", "anthropic>=0.40"]
+
+[project.scripts]
+mitsumori-satei = "mitsumori_satei.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
